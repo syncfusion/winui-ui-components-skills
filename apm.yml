@@ -1,0 +1,17 @@
+name: winui-ui-components-skills
+version: 1.0.0
+description: AI-ready skill collection for Syncfusion WinUI UI components. Use this package when an
+  agent needs authoritative guidance on any Syncfusion WinUI UI components.
+author: Syncfusion Inc
+keywords:
+  - winui
+  - syncfusion
+  - ui-components
+  - skills
+  - agent-skills
+  - datagrid
+  - scheduler
+  - charts
+  - rich-text-editor
+  - gantt
+license: Syncfusion Inc
