@@ -9,6 +9,7 @@
 - [Column Header Customization](#column-header-customization)
 - [Expand/Collapse Columns](#expandcollapse-columns)
 - [Drag and Drop Configuration](#drag-and-drop-configuration)
+- [Column Drag and Drop (Reordering)](#column-drag-and-drop-reordering)
 - [Drag-Drop Placeholders](#drag-drop-placeholders)
 - [Work-in-Progress (WIP) Limits](#work-in-progress-wip-limits)
 - [Troubleshooting](#troubleshooting)
@@ -368,6 +369,47 @@ By default, users can collapse/expand columns by tapping toggle button in column
                      Categories="Archived" 
                      AllowDrag="False" />
 ```
+
+## Column Drag and Drop (Reordering)
+
+Columns can be reordered in the WinUI Kanban Board control using built-in drag-and-drop. Enable this by setting the `AllowColumnReorder` property of `SfKanban` to `true`. The default value is `false`.
+
+### Enable Column Reordering
+
+**XAML:**
+```xml
+<kanban:SfKanban x:Name="kanban"
+                 AutoGenerateColumns="False"
+                 AllowColumnReorder="True"
+                 ItemsSource="{Binding TaskDetails}">
+    <kanban:KanbanColumn HeaderText="To Do" Categories="Open" />
+    <kanban:KanbanColumn HeaderText="In Progress" Categories="In Progress" />
+    <kanban:KanbanColumn HeaderText="Done" Categories="Done" />
+    <kanban:SfKanban.DataContext>
+        <local:ViewModel/>
+    </kanban:SfKanban.DataContext>
+</kanban:SfKanban>
+```
+
+**C#:**
+```csharp
+this.kanban.AutoGenerateColumns = false;
+this.kanban.ItemsSource = new ViewModel().TaskDetails;
+this.kanban.AllowColumnReorder = true;
+this.kanban.Columns.Add(new KanbanColumn() { HeaderText = "To Do", Categories = "Open" });
+this.kanban.Columns.Add(new KanbanColumn() { HeaderText = "In Progress", Categories = "In Progress" });
+this.kanban.Columns.Add(new KanbanColumn() { HeaderText = "Done", Categories = "Done" });
+```
+
+**Behavior:**
+- Dragging a column moves the entire column (header and cards) to the drop position
+- Works with manually defined columns (`AutoGenerateColumns="False"`)
+- Column reordering events (`ColumnDragStarting`, `ColumnDragOver`, `ColumnDrop`) allow validation and tracking of reorder operations (see [events.md](events.md))
+
+**When to Use:**
+- Users need to customize workflow stage order at runtime
+- Prioritizing frequently used columns
+- Reorganizing boards per team preference
 
 ## Drag-Drop Placeholders
 

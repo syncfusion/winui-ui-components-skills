@@ -408,10 +408,10 @@ comboBox.AllowNull = false;
 
 ```csharp
 // Default: Better UX for most cases
-comboBox.SelectionChangeTrigger = SelectionChangeTrigger.Committed;
+comboBox.SelectionChangeTrigger = ComboBoxSelectionChangeTrigger.Committed;
 
 // Real-time: For dependent dropdowns, live preview
-comboBox.SelectionChangeTrigger = SelectionChangeTrigger.Always;
+comboBox.SelectionChangeTrigger = ComboBoxSelectionChangeTrigger.Always;
 ```
 
 ### 5. Combine with Filtering for Better UX

@@ -62,7 +62,7 @@ colorPicker.SelectedBrush = new SolidColorBrush(Colors.CornflowerBlue);
 **C# - Using RGB Values:**
 ```csharp
 // Create color from RGB values
-var color = Color.FromArgb(255, 255, 128, 0); // Orange
+var color = ColorHelper.FromArgb(255, 255, 128, 0); // Orange
 colorPicker.SelectedBrush = new SolidColorBrush(color);
 ```
 
@@ -70,7 +70,7 @@ colorPicker.SelectedBrush = new SolidColorBrush(color);
 ```csharp
 // Convert hex string to color
 byte a = 255, r = 255, g = 128, b = 0;
-var color = Color.FromArgb(a, r, g, b);
+var color = ColorHelper.FromArgb(a, r, g, b);
 colorPicker.SelectedBrush = new SolidColorBrush(color);
 ```
 

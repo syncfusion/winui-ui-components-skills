@@ -188,12 +188,39 @@ Displays time values with SfTimePicker editor.
 ```xaml
 <treeGrid:TreeGridTimeColumn MappingName="StartTime"
                             HeaderText="Start Time"
-                            DisplayTimeFormat="HH:mm:ss" />
+                            DisplayTimeFormat="HH:mm:ss"
+                            ShowClearButton="True" />
 ```
 
 **Key Properties:**
 - `DisplayTimeFormat` - Time display format
 - `MaxTime` / `MinTime` - Time constraints
+- `ShowClearButton` - Enable clear button to reset time value (default: False)
+
+**ShowClearButton Usage:**
+
+The `ShowClearButton` property displays a clear button in the TimeColumn editor, allowing users to easily clear the time value:
+
+```xaml
+<!-- Enable clear button for time picker -->
+<treeGrid:TreeGridTimeColumn MappingName="EndTime"
+                            HeaderText="End Time"
+                            ShowClearButton="True" />
+```
+
+```csharp
+// Programmatically set ShowClearButton
+var timeColumn = new TreeGridTimeColumn 
+{ 
+    MappingName = "StartTime",
+    ShowClearButton = true
+};
+```
+
+**When to use ShowClearButton:**
+- When time values are optional and can be cleared
+- For start/end time ranges where users might want to reset
+- Improves UX by providing explicit clear action instead of manual deletion
 
 ### TreeGridCheckBoxColumn
 

@@ -450,10 +450,10 @@ private void OnSelectionChanged(object sender, ComboBoxSelectionChangedEventArgs
 
 ```csharp
 // Compact, read-only display
-comboBox.MultiSelectionDisplayMode = MultiSelectionDisplayMode.Delimiter;
+comboBox.MultiSelectionDisplayMode = ComboBoxMultiSelectionDisplayMode.Delimiter;
 
 // Interactive, editable display
-comboBox.MultiSelectionDisplayMode = MultiSelectionDisplayMode.Token;
+comboBox.MultiSelectionDisplayMode = ComboBoxMultiSelectionDisplayMode.Token;
 comboBox.IsEditable = true;
 ```
 
@@ -461,10 +461,10 @@ comboBox.IsEditable = true;
 
 ```csharp
 // Default: Better performance
-comboBox.SelectionChangeTrigger = SelectionChangeTrigger.Committed;
+comboBox.SelectionChangeTrigger = ComboBoxSelectionChangeTrigger.Committed;
 
 // Real-time updates needed
-comboBox.SelectionChangeTrigger = SelectionChangeTrigger.Always;
+comboBox.SelectionChangeTrigger = ComboBoxSelectionChangeTrigger.Always;
 ```
 
 ### 6. Initialize Selection After Data Binding

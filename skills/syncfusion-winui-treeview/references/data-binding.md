@@ -269,7 +269,7 @@ Controls how TreeView responds to data changes.
 |------|-------------|-------------|
 | **None** (default) | No change tracking | Static data, no updates needed |
 | **CollectionChanged** | Tracks collection changes | Add/remove nodes dynamically |
-| **PropertyChanged** | Tracks property changes | Property values change |
+| **PropertyChange** | Tracks property changes | Property values change |
 
 ### Example: Dynamic Node Addition
 

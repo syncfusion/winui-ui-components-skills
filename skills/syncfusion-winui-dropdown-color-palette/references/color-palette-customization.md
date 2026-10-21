@@ -48,8 +48,6 @@ The `SfColorPalette` control is the underlying color picker. When using `Attache
 | Property | Type | Purpose |
 |----------|------|---------|
 | `ShowMoreColorsButton` | bool | Show/hide "More Colors..." button (default: true) |
-| `ShowColors` | bool | Show/hide color items |
-| `ShowColorShades` | bool | Show/hide color shade variants |
 | `Width` | double | Palette width (default: auto) |
 | `Height` | double | Palette height (default: auto) |
 
@@ -58,8 +56,6 @@ The `SfColorPalette` control is the underlying color picker. When using `Attache
 ```xaml
 <editors:SfColorPalette 
     ShowMoreColorsButton="False" 
-    ShowColors="True"
-    ShowColorShades="True"
     Width="250">
     <!-- Color definitions -->
 </editors:SfColorPalette>

@@ -7,6 +7,7 @@
 - [Custom Card Template](#custom-card-template)
 - [Conditional Card Templates](#conditional-card-templates)
 - [Card Tooltips](#card-tooltips)
+- [Card Selection](#card-selection)
 - [Troubleshooting](#troubleshooting)
 
 ## Card Overview
@@ -537,6 +538,112 @@ kanban.IsToolTipEnabled = true;
 **DataContext:** KanbanModel or your custom model instance
 
 **Note:** `ToolTipTemplate` only applies when `IsToolTipEnabled="True"`
+
+## Card Selection
+
+The SfKanban control supports selecting a single card or multiple cards at a time and performing drag-and-drop operations on the selection. The selection mode is configured through the `CardSelectionType` property of `SfKanban`, which accepts the values `Single`, `Multiple`, and `None`.
+
+### Single Card Selection
+
+Set `CardSelectionType` to `Single` when only one card should be selected at any given time. Selecting a different card automatically clears the previous selection, keeping the focus on a single task.
+
+**XAML:**
+```xml
+<kanban:SfKanban x:Name="kanban"
+                 CardSelectionType="Single"
+                 ItemsSource="{Binding TaskDetails}">
+    <kanban:SfKanban.DataContext>
+        <local:ViewModel/>
+    </kanban:SfKanban.DataContext>
+</kanban:SfKanban>
+```
+
+**C#:**
+```csharp
+this.kanban.CardSelectionType = KanbanCardSelectionType.Single;
+this.kanban.ItemsSource = new ViewModel().TaskDetails;
+```
+
+### Multiple Card Selection
+
+Set `CardSelectionType` to `Multiple` to enable selecting more than one card at a time. The control supports the following keyboard and mouse interactions for building a selection:
+
+- Use <kbd>Ctrl</kbd> + <kbd>Click</kbd> to add or remove an individual card from the current selection.
+- Use <kbd>Shift</kbd> + <kbd>Click</kbd> to select a range of cards within the same column.
+- Use <kbd>Shift</kbd> + <kbd>Up Arrow</kbd> and <kbd>Shift</kbd> + <kbd>Down Arrow</kbd> to extend or reduce the current selection range within a column.
+
+**XAML:**
+```xml
+<kanban:SfKanban x:Name="kanban"
+                 CardSelectionType="Multiple"
+                 ItemsSource="{Binding TaskDetails}">
+    <kanban:SfKanban.DataContext>
+        <local:ViewModel/>
+    </kanban:SfKanban.DataContext>
+</kanban:SfKanban>
+```
+
+**C#:**
+```csharp
+this.kanban.CardSelectionType = KanbanCardSelectionType.Multiple;
+this.kanban.ItemsSource = new ViewModel().TaskDetails;
+```
+
+### Multi-Card Drag and Drop
+
+When `CardSelectionType` is set to `Multiple`, the entire selection can be dragged and dropped as a single operation. This enables bulk-moving related work items between stages without losing their relative order.
+
+The following behaviors are supported for multi-card drag and drop:
+
+- Moves every selected card in a single drag operation.
+- Preserves the relative order of the selected cards after the drop.
+- Supports moving cards between columns and across swimlanes.
+- Validates workflow restrictions for all selected cards before completing the drop operation.
+
+**Important:** Multi-card drag and drop is enabled only when `CardSelectionType` is set to `Multiple`. All selected cards are moved together in a single drag operation, and the relative order of the selected cards is preserved after the drop. If the drop target violates a `Workflows` restriction for any card in the selection, the entire drag-and-drop operation is canceled.
+
+### Customize Selected Card Appearance (Theme Keys)
+
+When a card is selected, its appearance can be customized using the predefined theme keys. These theme keys modify the selected card's background and border colors to match your application's visual style.
+
+**Selected card theme keys:**
+- `SyncfusionKanbanSelectedCardBackground`
+- `SyncfusionKanbanSelectedCardBorderBrush`
+
+**XAML:**
+```xml
+<Grid>
+    <Grid.Resources>
+        <SolidColorBrush x:Key="SyncfusionKanbanSelectedCardBackground" Color="#F6F6F680" />
+        <SolidColorBrush x:Key="SyncfusionKanbanSelectedCardBorderBrush" Color="#005FB8" />
+    </Grid.Resources>
+    <kanban:SfKanban x:Name="kanban"
+                     CardSelectionType="Multiple"
+                     ItemsSource="{Binding TaskDetails}">
+        <kanban:SfKanban.DataContext>
+            <local:ViewModel/>
+        </kanban:SfKanban.DataContext>
+    </kanban:SfKanban>
+</Grid>
+```
+
+### Retrieve Selected Cards
+
+The `GetSelectedCards` method returns the collection of cards that are currently selected in the Kanban board.
+
+```csharp
+var selectedCards = kanban.GetSelectedCards();
+if (selectedCards != null)
+{
+    foreach (var card in selectedCards)
+    {
+        var model = card.Content as KanbanModel;
+        System.Diagnostics.Debug.WriteLine($"Selected: {model.Title}");
+    }
+}
+```
+
+**Use Case:** Enable a "bulk move" or "assign" toolbar action that operates on all currently selected cards.
 
 ## Troubleshooting
 

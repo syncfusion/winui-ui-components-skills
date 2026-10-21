@@ -69,6 +69,7 @@ The Syncfusion® WinUI TreeGrid (SfTreeGrid) is a data-oriented control that dis
 - AutoGeneratingColumn event for customization
 - Column type selection based on data types
 - TreeGridColumn base class and properties
+- TimeColumn ShowClearButton property for clearing time values
 
 ### Column Configuration
 📄 **Read:** [references/column-configuration.md](references/column-configuration.md)
@@ -104,6 +105,7 @@ The Syncfusion® WinUI TreeGrid (SfTreeGrid) is a data-oriented control that dis
 - SortColumnDescriptions collection
 - SortColumnChanging/Changed events
 - Custom sorting logic
+- Initial sort direction at grid and column level (InitialSortDirection)
 - Excel-inspired filter UI (AllowFiltering)
 - FilterChanging/Changed events
 - Programmatic filtering with predicates

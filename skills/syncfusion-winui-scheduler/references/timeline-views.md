@@ -8,6 +8,8 @@
 - [Working Days and Hours](#working-days-and-hours)
 - [All-Day Appointments](#all-day-appointments)
 - [Common Patterns](#common-patterns)
+- [Timeline Month — Special Time Regions](#timeline-month--special-time-regions)
+- [Horizontal Scrolling](#horizontal-scrolling)
 - [Troubleshooting](#troubleshooting)
 
 ## Overview
@@ -371,6 +373,55 @@ private void ToggleTimelineButton_Click(object sender, RoutedEventArgs e)
 }
 ```
 
+## Timeline Month — Special Time Regions
+
+`SpecialTimeRegion` instances configured on `TimelineViewSettings.SpecialTimeRegions` are
+**not** rendered by default in `TimelineMonth` view. Enable them with
+`TimelineViewSettings.ShowMonthTimeRegions = true`. When enabled, the regions are
+rendered as date-column-spanning blocks and the **time-of-day** portion of each
+region's `StartTime` / `EndTime` is ignored — only the date portion is used.
+
+```xml
+<scheduler:SfScheduler x:Name="Schedule" ViewType="TimelineMonth">
+    <scheduler:SfScheduler.TimelineViewSettings>
+        <scheduler:TimelineViewSettings ShowMonthTimeRegions="True">
+            <scheduler:TimelineViewSettings.SpecialTimeRegions>
+                <ObservableCollection x:TypeArguments="scheduler:SpecialTimeRegion">
+                    <scheduler:SpecialTimeRegion
+                        StartTime="2026-06-10"
+                        EndTime="2026-06-15"
+                        Text="Maintenance Window"
+                        CanEdit="False" />
+                </ObservableCollection>
+            </scheduler:TimelineViewSettings.SpecialTimeRegions>
+        </scheduler:TimelineViewSettings>
+    </scheduler:SfScheduler.TimelineViewSettings>
+</scheduler:SfScheduler>
+```
+
+```csharp
+Schedule.ViewType = SchedulerViewType.TimelineMonth;
+Schedule.TimelineViewSettings.ShowMonthTimeRegions = true;
+Schedule.TimelineViewSettings.SpecialTimeRegions.Add(new SpecialTimeRegion
+{
+    StartTime = new DateTime(2026, 6, 10),
+    EndTime   = new DateTime(2026, 6, 15),
+    Text      = "Maintenance Window",
+    CanEdit   = false
+});
+```
+
+**Defaults and rules:**
+- `ShowMonthTimeRegions` default is `false`.
+- Only applies when `ViewType == SchedulerViewType.TimelineMonth`.
+- Visual styling is controlled by `SpecialTimeRegion.Background` and `SpecialTimeRegion.Text`.
+- `CanEdit = false` blocks appointment drag-drop and resize inside the region in TimelineMonth view.
+- Date-spanning regions render across the date columns; the time-of-day component of StartTime/EndTime is ignored.
+
+See [special-time-region.md](special-time-region.md) for the full `SpecialTimeRegion` reference,
+including `RecurrenceRule`, `CanMergeAdjacentRegions`, `ResourceIdCollection`, custom templates,
+and how regions apply to Day/Week/WorkWeek and Timeline views.
+
 ## Horizontal Scrolling
 
 ### Programmatic Scrolling
@@ -541,6 +592,16 @@ See [resource-grouping.md](resource-grouping.md) for comprehensive resource conf
 - Increase `TimeIntervalSize` (width per day)
 - Consider using TimelineWeek instead for detail
 - Adjust appointment template for better visibility
+
+### Special Time Regions Not Showing in TimelineMonth
+
+**Problem:** `SpecialTimeRegion` entries configured on `TimelineViewSettings.SpecialTimeRegions` don't appear in `TimelineMonth`.
+
+**Solutions:**
+- Set `Schedule.TimelineViewSettings.ShowMonthTimeRegions = true`. The feature is opt-in and defaults to `false`.
+- Verify the scheduler's `ViewType` is exactly `SchedulerViewType.TimelineMonth`.
+- Use date-only `StartTime`/`EndTime` values in this view — the time-of-day portion is ignored.
+- Confirm `CanEdit` is set to `true` if the region needs to be interactively clickable.
 
 ### All-Day Panel Not Showing
 

@@ -50,10 +50,10 @@ var recentColors = colorPalette.RecentColors;
 
 foreach (var brush in recentColors)
 {
-    if (brush is SolidColorBrush solidBrush)
+    if (brush is ColorModel solidBrush)
     {
         // Process each recent color
-        var color = solidBrush.Color;
+        var recentColor = solidBrush.Color;
     }
 }
 ```

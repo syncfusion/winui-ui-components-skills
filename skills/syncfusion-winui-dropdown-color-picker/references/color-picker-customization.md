@@ -88,7 +88,7 @@ The `BrushTypeOptions` property controls which color selection types are availab
 [Flags]
 public enum BrushTypeOptions
 {
-    SolidBrush = 1,
+    SolidColorBrush = 1,
     LinearGradientBrush = 2,
     RadialGradientBrush = 4
 }
@@ -98,7 +98,7 @@ public enum BrushTypeOptions
 
 ```xaml
 <!-- Only solid colors -->
-<editors:SfColorPicker BrushTypeOptions="SolidBrush" />
+<editors:SfColorPicker BrushTypeOptions="SolidColorBrush" />
 
 <!-- Only linear gradients -->
 <editors:SfColorPicker BrushTypeOptions="LinearGradientBrush" />
@@ -111,10 +111,10 @@ public enum BrushTypeOptions
 
 ```xaml
 <!-- Solid colors and linear gradients -->
-<editors:SfColorPicker BrushTypeOptions="SolidBrush, LinearGradientBrush" />
+<editors:SfColorPicker BrushTypeOptions="SolidColorBrush, LinearGradientBrush" />
 
 <!-- All brush types -->
-<editors:SfColorPicker BrushTypeOptions="SolidBrush, LinearGradientBrush, RadialGradientBrush" />
+<editors:SfColorPicker BrushTypeOptions="SolidColorBrush, LinearGradientBrush, RadialGradientBrush" />
 ```
 
 ### Use Cases
@@ -124,7 +124,7 @@ public enum BrushTypeOptions
 <editors:SfDropDownColorPicker>
     <FlyoutBase.AttachedFlyout>
         <editors:DropDownFlyout>
-            <editors:SfColorPicker BrushTypeOptions="SolidBrush" />
+            <editors:SfColorPicker BrushTypeOptions="SolidColorBrush" />
         </editors:DropDownFlyout>
     </FlyoutBase.AttachedFlyout>
 </editors:SfDropDownColorPicker>
@@ -183,7 +183,7 @@ Control the size of the embedded color picker:
                                SelectedBrush="Blue">
     <FlyoutBase.AttachedFlyout>
         <editors:DropDownFlyout>
-            <editors:SfColorPicker BrushTypeOptions="SolidBrush, LinearGradientBrush"
+            <editors:SfColorPicker BrushTypeOptions="SolidColorBrush, LinearGradientBrush"
                                    Width="280"
                                    Height="320" />
         </editors:DropDownFlyout>
@@ -230,7 +230,7 @@ If you need to programmatically control the embedded picker:
 ```csharp
 public class ColorPickerViewModel : INotifyPropertyChanged
 {
-    private BrushTypeOptions _brushTypes = BrushTypeOptions.SolidBrush;
+    private BrushTypeOptions _brushTypes = BrushTypeOptions.SolidColorBrush;
     
     public BrushTypeOptions SupportedBrushTypes
     {
@@ -274,7 +274,7 @@ This example shows a customized color picker for theme selection:
             <FlyoutBase.AttachedFlyout>
                 <editors:DropDownFlyout>
                     <!-- Only solid colors for themes -->
-                    <editors:SfColorPicker BrushTypeOptions="SolidBrush"
+                    <editors:SfColorPicker BrushTypeOptions="SolidColorBrush"
                                            Width="250"
                                            Height="280" />
                 </editors:DropDownFlyout>

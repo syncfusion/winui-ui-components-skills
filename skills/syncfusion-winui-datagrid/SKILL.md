@@ -67,7 +67,7 @@ Use this skill when you need to:
 
 ### Data Operations (Sorting, Filtering, Grouping)
 📄 **Read:** [references/data-operations.md](references/data-operations.md)
-- Sorting: Single and multi-column sorting, custom sorting, tri-state sorting
+- Sorting: Single and multi-column sorting, custom sorting, tri-state sorting, initial sort direction
 - Filtering: Programmatic filters, view predicates, column filters, filter row
 - Grouping: Single and multi-level grouping, custom grouping, expand/collapse
 - Group summaries and filter row configuration

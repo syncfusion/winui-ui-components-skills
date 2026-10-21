@@ -31,7 +31,9 @@ The Syncfusion WinUI Kanban (SfKanban) provides an efficient way to visualize wo
 - **Columns**: Organize work into workflow stages (e.g., Open, In Progress, Done)
 - **Swim Lanes**: Group cards by projects, teams, users, or custom categories
 - **Work-in-Progress (WIP) Limits**: Set minimum/maximum task limits per column to prevent overload
-- **Drag and Drop**: Intuitive card movement between columns and swim lanes
+- **Drag and Drop**: Intuitive card movement between columns and swim lanes, multi-card (bulk) drag-and-drop
+- **Card Selection**: Single and multiple card selection with customizable selected card appearance
+- **Column Reordering**: Drag-and-drop reordering of columns
 - **Workflows**: Define allowed card transitions between specific states
 - **Sorting**: Organize cards within columns by priority, date, or custom fields
 - **Events**: Rich event model for card interactions (tap, drag, drop)
@@ -63,6 +65,10 @@ Use when user needs:
 - Working with card indicators and tags
 - Implementing conditional card templates (CardTemplateSelector)
 - Enabling and customizing card tooltips
+- Selecting single or multiple cards (CardSelectionType)
+- Multi-card drag-and-drop for bulk task movement
+- Customizing selected card appearance (theme keys)
+- Retrieving selected cards programmatically (GetSelectedCards)
 - Troubleshooting card display issues
 
 ### Columns Management

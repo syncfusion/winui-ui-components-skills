@@ -290,7 +290,7 @@ Create fully customized tooltip layouts using the `TooltipTemplate` property.
                       ItemsSource="{Binding Data}"
                       XBindingPath="Category"
                       YBindingPath="Value"
-                      TooltipTemplate="{StaticResource tooltipTemplate}"/>
+                      TooltipTemplate="{StaticResource tooltipTemplate}">
     
     <chart:SfPyramidChart.Resources>
         <DataTemplate x:Key="tooltipTemplate" x:DataType="chart:ChartSegment">

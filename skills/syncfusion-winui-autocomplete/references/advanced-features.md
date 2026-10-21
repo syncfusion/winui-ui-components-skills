@@ -364,16 +364,11 @@ Ensure visible focus indicators for keyboard navigation:
 ```xaml
 <editors:SfAutoComplete>
     <editors:SfAutoComplete.Resources>
-        <Style TargetType="ListViewItem">
-            <Setter Property="FocusVisualStyle">
-                <Setter.Value>
-                    <Style TargetType="Control">
-                        <Setter Property="BorderBrush" Value="#1976D2"/>
-                        <Setter Property="BorderThickness" Value="2"/>
-                    </Style>
-                </Setter.Value>
-            </Setter>
-        </Style>
+          <Style TargetType="ListViewItem">
+              <Setter Property="UseSystemFocusVisuals" Value="True" />
+              <Setter Property="FocusVisualPrimaryBrush" Value="#1976D2" />
+              <Setter Property="FocusVisualPrimaryThickness" Value="2" />
+          </Style>
     </editors:SfAutoComplete.Resources>
 </editors:SfAutoComplete>
 ```

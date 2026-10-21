@@ -278,7 +278,7 @@ public sealed partial class MainPage : Page
         <TextBlock Text="QUARTERLY RESULTS"
                    FontSize="15"
                    Foreground="White"
-                   LetterSpacing="100"/>
+                   CharacterSpacing="100"/>
     </Border>
 </chart:SfFunnelChart.Header>
 ```

@@ -63,32 +63,32 @@ colorPalette.ShowNoColorButton = true;
 
 > **Default value:** `ShowNoColorButton` is `false`.
 
-## Automatic Default Color
+## Initial Default Color
 
-### Set the Default (Automatic) Color
+### Set the selected Color
 
-The **Automatic Color** button lets users reset to a pre-configured default color. Use `AutomaticBrush` to set it:
+You can also get the selected color by using the SelectedBrush property.
 
 ```xml
-<editors:SfColorPalette AutomaticBrush="Red" Name="colorPalette" />
+<editors:SfColorPalette SelectedBrush="Red" Name="colorPalette" />
 ```
 
 ```csharp
-colorPalette.AutomaticBrush = new SolidColorBrush(Colors.Red);
+colorPalette.SelectedBrush = new SolidColorBrush(Colors.Red);
 ```
 
-> **Default value:** `AutomaticBrush` is `Black`.
+> **Default value:** `SelectedBrush` is `Transparent(#00FFFFFF)`.
 
 ### Hide the Default Color Button
 
 ```xml
-<editors:SfColorPalette AutomaticBrush="Green"
+<editors:SfColorPalette SelectedBrush="Green"
                         ShowDefaultColorButton="False"
                         Name="colorPalette" />
 ```
 
 ```csharp
-colorPalette.AutomaticBrush = new SolidColorBrush(Colors.Red);
+colorPalette.SelectedBrush = new SolidColorBrush(Colors.Red);
 colorPalette.ShowDefaultColorButton = false;
 ```
 

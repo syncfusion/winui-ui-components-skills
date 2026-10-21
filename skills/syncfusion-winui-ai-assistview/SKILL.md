@@ -1,6 +1,6 @@
 ---
 name: syncfusion-winui-ai-assistview
-description: Guide for implementing the Syncfusion WinUI AI AssistView control for creating AI chat interfaces and conversational UI. Use this skill when implementing AI chat interfaces, AI assistants, conversational UI, or chatbots in WinUI applications. Essential for creating AI-powered chat experiences, integrating AI services, displaying AI responses, showing typing indicators, providing AI suggestions, or implementing conversational interfaces with AI services in WinUI.
+description: Guide for implementing the Syncfusion WinUI AI AssistView control for creating AI chat interfaces and conversational UI. Use this skill when implementing AI chat interfaces, AI assistants, conversational UI, or chatbots in WinUI applications. Essential for creating AI-powered chat experiences, integrating AI services, displaying AI responses, showing typing indicators, providing AI suggestions, managing conversation history with a navigation view, customizing empty states with EmptyView/EmptyViewTemplate, or setting input placeholder text in conversational interfaces with AI services in WinUI.
 metadata:
   author: "Syncfusion Inc"
   version: "34.1.29"
@@ -19,14 +19,17 @@ Use this skill when the user needs to:
 - Provide AI-driven suggestions for quick responses
 - Add custom toolbars for chat actions (copy, regenerate, like/dislike)
 - Allow users to stop long-running AI responses
+- Manage multiple archived conversations with a built-in navigation view
+- Show a welcome message, image, or call-to-action before a chat starts
+- Display placeholder text inside the input area to guide the user
 - Build customer support bots or help systems
 - Create intelligent conversational applications
 
-**Always apply this skill when the user mentions:** AI chat, AI assistant, chatbot, conversational UI, AI responses, chat interface, AI integration, typing indicator, AI suggestions, or AI-powered conversations in WinUI applications.
+**Always apply this skill when the user mentions:** AI chat, AI assistant, chatbot, conversational UI, AI responses, chat interface, AI integration, typing indicator, AI suggestions, conversation history, multi-conversation, navigation view, empty state, placeholder text, or AI-powered conversations in WinUI applications.
 
 ## Component Overview
 
-**SfAIAssistView** is a Syncfusion WinUI control that provides a comprehensive AI chat interface for building intelligent and responsive applications with AI services. It offers a user-friendly conversational UI with built-in support for suggestions, typing indicators, response toolbars, and customizable appearance.
+**SfAIAssistView** is a Syncfusion WinUI control that provides a comprehensive AI chat interface for building intelligent and responsive applications with AI services. It offers a user-friendly conversational UI with built-in support for suggestions, typing indicators, response toolbars, conversation history, customizable empty states, and input placeholder text.
 
 **Namespace:** `Syncfusion.UI.Xaml.Chat`  
 **NuGet Package:** `Syncfusion.Chat.WinUI`  
@@ -94,6 +97,23 @@ Use this skill when the user needs to:
 - Validating user input before processing
 - Custom actions on prompt submission
 - Theme customization
+
+### Conversation History
+📄 **Read:** [references/conversation-history.md](references/conversation-history.md)
+- ShowNavigationView property to display archived conversations
+- Conversations property bound to ObservableCollection<AssistConversationItem>
+- AssistConversationItem with Title, DateTime, and AssistItems
+- Switching between archived chats
+- Built-in New Chat and hamburger toggle
+- NavigationHeader for customizing the navigation pane header
+
+### Customization
+📄 **Read:** [references/customization.md](references/customization.md)
+- InputPlaceholderText for guiding user input
+- EmptyView for simple empty-state content
+- EmptyViewTemplate for rich empty-state layouts (welcome, image, call-to-action)
+- Empty view auto-display when Messages is empty
+- Interaction between BannerTemplate and EmptyView
 
 ## Quick Start Example
 
@@ -386,6 +406,64 @@ private async Task<string> CallOpenAI(string prompt)
 
 **When to use:** Integrate with OpenAI GPT models. See [theming-and-events.md](references/theming-and-events.md) for theme configuration.
 
+### 9. Conversation History Navigation
+```xaml
+<syncfusion:SfAIAssistView
+    Messages="{Binding Chats}"
+    CurrentUser="{Binding CurrentUser}"
+    Conversations="{Binding Conversations}"
+    ShowNavigationView="True"
+    NavigationHeader="Sync AI Assist" />
+```
+
+```csharp
+public ObservableCollection<AssistConversationItem> Conversations { get; set; } = new()
+{
+    new AssistConversationItem
+    {
+        Title = "Scotland",
+        DateTime = DateTime.Today,
+        AssistItems = new ObservableCollection<object>
+        {
+            new TextMessage { Author = CurrentUser, Text = "Tell me about Scotland." },
+            new TextMessage { Author = new Author { Name = "AI" }, Text = "Scotland is known for its castles and landscapes." }
+        }
+    }
+};
+```
+
+**When to use:** Build a multi-conversation AI assistant where users can switch between archived chats. See [conversation-history.md](references/conversation-history.md) for full implementation.
+
+### 10. Input Placeholder Text
+```xaml
+<syncfusion:SfAIAssistView
+    CurrentUser="{Binding CurrentUser}"
+    Messages="{Binding Chats}"
+    InputPlaceholderText="Type your message here..." />
+```
+
+**When to use:** Guide the user with a hint (e.g., "Type your question here…") inside the input area before they type.
+
+### 11. Empty State with EmptyView / EmptyViewTemplate
+```xaml
+<!-- Simple empty state -->
+<syncfusion:SfAIAssistView EmptyView="How can I help you?" />
+
+<!-- Rich empty state with a template -->
+<syncfusion:SfAIAssistView InputPlaceholderText="Type your message here...">
+    <syncfusion:SfAIAssistView.EmptyViewTemplate>
+        <DataTemplate>
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock Text="Hi, How can I help you?" FontSize="20" FontWeight="Bold" />
+                <TextBlock Text="Ask anything to get started." FontSize="16" />
+            </StackPanel>
+        </DataTemplate>
+    </syncfusion:SfAIAssistView.EmptyViewTemplate>
+</syncfusion:SfAIAssistView>
+```
+
+**When to use:** Display a welcome message, image, or call-to-action before a conversation starts. Empty view is shown only when `Messages` is empty. If `BannerTemplate` is also provided, the banner is shown instead. See [customization.md](references/customization.md) for full details.
+
 ## Key Properties
 
 | Property | Type | Default | Description |
@@ -405,6 +483,12 @@ private async Task<string> CallOpenAI(string prompt)
 | `StopRespondingTemplate` | DataTemplate | null | Custom template for stop responding button. |
 | `StopRespondingCommand` | ICommand | null | Command executed when stop responding button is clicked. |
 | `RequestedTheme` | ElementTheme | Default | Theme for the control (Light, Dark, or Default). Set in App.xaml. |
+| `ShowNavigationView` | bool | false | Shows/hides the built-in conversation history navigation view. |
+| `Conversations` | ObservableCollection&lt;AssistConversationItem&gt; | null | Data source for archived conversations rendered in the navigation view. |
+| `NavigationHeader` | string | string.Empty | Header text shown at the top of the navigation view. |
+| `InputPlaceholderText` | string | null | Placeholder text shown in the input box before the user types a message. |
+| `EmptyView` | object | null | Simple content (text or UI element) shown in the chat area when Messages is empty. |
+| `EmptyViewTemplate` | DataTemplate | null | DataTemplate used to render rich content in the empty state. |
 
 ## Key Events
 
@@ -441,6 +525,14 @@ private async Task<string> CallOpenAI(string prompt)
 - Subject-specific tutors
 
 **Best Approach:** Use suggestions for learning paths, response toolbar for rating answers, typing indicator for engagement.
+
+### Multi-Conversation Assistants
+- Research assistants spanning many topics
+- Customer support history per ticket
+- Productivity copilots with session recall
+- Long-running study or coaching chats
+
+**Best Approach:** Enable `ShowNavigationView` and bind `Conversations`. Combine with `EmptyViewTemplate` to welcome first-time users before they start a new chat.
 
 ### Content Generation
 - Writing assistants
@@ -480,6 +572,12 @@ private async Task<string> CallOpenAI(string prompt)
 
 10. **Accessibility:** Set Author.Name for screen readers. Ensure sufficient contrast in custom templates.
 
+11. **Conversation History:** Bind `Conversations` as an `ObservableCollection<AssistConversationItem>` so the navigation view stays in sync. Use `NavigationHeader` to brand the side panel (e.g., "Sync AI Assist").
+
+12. **Empty State vs Banner:** If both `BannerTemplate` and `EmptyView`/`EmptyViewTemplate` are defined, the banner takes precedence. Use the empty view for a centered welcome, and the banner for persistent top-of-chat branding.
+
+13. **Input Placeholder:** Keep `InputPlaceholderText` short and action-oriented (e.g., "Type your message here..."). It disappears as soon as the user starts typing.
+
 ## Related Documentation
 
 - **Getting Started:** See [references/getting-started.md](references/getting-started.md) for setup and basic usage
@@ -488,3 +586,5 @@ private async Task<string> CallOpenAI(string prompt)
 - **Input Toolbar:** See [references/input-toolbar.md](references/input-toolbar.md) for input area customization
 - **Typing & Stop:** See [references/typing-and-stop-responding.md](references/typing-and-stop-responding.md) for indicators and cancellation
 - **Theming & Events:** See [references/theming-and-events.md](references/theming-and-events.md) for themes and events
+- **Conversation History:** See [references/conversation-history.md](references/conversation-history.md) for multi-conversation navigation
+- **Customization:** See [references/customization.md](references/customization.md) for empty state and input placeholder

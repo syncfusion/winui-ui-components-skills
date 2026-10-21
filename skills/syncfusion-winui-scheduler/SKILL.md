@@ -35,6 +35,8 @@ The **Syncfusion WinUI Scheduler (SfScheduler)** is a comprehensive calendar and
 - **Drag-and-Drop:** Reschedule appointments via intuitive drag-and-drop
 - **Recurring Events:** Daily, weekly, monthly, yearly recurrence patterns with exceptions
 - **Resource Grouping:** Group appointments by resources (people, rooms, equipment)
+- **Special Time Regions:** Highlight non-working hours, lunch breaks, and blackout periods in Day, Week, WorkWeek, TimelineDay, TimelineWeek, TimelineWorkWeek, and TimelineMonth views
+- **ICS Import/Export:** Round-trip appointments to RFC 5545 iCalendar (.ics) files, including recurring series and changed occurrences
 - **Time Zone Support:** Handle appointments across multiple time zones
 - **Accessibility:** Full keyboard navigation, screen reader support, WCAG compliance
 - **Localization:** Support for global date/time formats and cultures
@@ -123,6 +125,7 @@ This section provides guidance on which reference file to read based on the user
 - Horizontal scrolling behavior
 - Timeline-specific customization options
 - Flexible working days in timeline views
+- Showing SpecialTimeRegions in TimelineMonth via ShowMonthTimeRegions
 
 #### Month View
 📄 **Read:** [references/month-view.md](references/month-view.md)
@@ -193,6 +196,25 @@ This section provides guidance on which reference file to read based on the user
 - Command patterns for actions
 
 ### Advanced Features
+
+#### Special Time Regions
+📄 **Read:** [references/special-time-region.md](references/special-time-region.md)
+- Configuring SpecialTimeRegion instances (StartTime, EndTime, Text, Background, Foreground, CanEdit)
+- Recurring special time regions with RecurrenceRule and RecurrenceExceptionDates
+- CanMergeAdjacentRegions to merge same-pattern regions across days in Week/WorkWeek
+- ResourceIdCollection to scope a region to specific resources
+- Customizing visuals with SpecialTimeRegionTemplate and SpecialTimeRegionTemplateSelector
+- Showing SpecialTimeRegions in TimelineMonth view using ShowMonthTimeRegions
+- Drag-and-drop and resize restrictions inside special time regions
+
+#### ICS Import and Export
+📄 **Read:** [references/ics-import-export.md](references/ics-import-export.md)
+- Exporting scheduler appointments to RFC 5545 iCalendar (.ics) files with ExportToICalendar
+- Importing appointments from a user-selected .ics file with ImportICalendar
+- Round-tripping recurring appointments (RRULE/EXDATE) and changed occurrences (RECURRENCE-ID)
+- Handling all-day events (VALUE=DATE) and time zone-aware entries (TZID, UTC Z)
+- Customizing the exported file name and file dialog defaults
+- Troubleshooting common import/export issues
 
 #### Time Zone Support
 📄 **Read:** [references/time-zone.md](references/time-zone.md)
@@ -421,6 +443,60 @@ var appointment = new ScheduleAppointment
 };
 ```
 
+### Pattern 6: ICS Import and Export
+
+```csharp
+// Export all appointments to an iCalendar (.ics) file
+private async void OnExportClicked(object sender, RoutedEventArgs e)
+{
+    // Writes "<UserProfile>\Downloads\MyCalendar.ics" and returns true on success
+    bool ok = await Schedule.ExportToICalendar("MyCalendar");
+}
+
+// Import appointments from a user-selected .ics file
+private async void OnImportClicked(object sender, RoutedEventArgs e)
+{
+    // Opens the platform file picker, parses the chosen .ics file, and
+    // appends the appointments to the scheduler.
+    bool ok = await Schedule.ImportICalendar();
+}
+```
+
+### Pattern 7: Special Time Regions in TimelineMonth
+
+```xml
+<scheduler:SfScheduler x:Name="Schedule" ViewType="TimelineMonth">
+    <scheduler:SfScheduler.TimelineViewSettings>
+        <scheduler:TimelineViewSettings ShowMonthTimeRegions="True">
+            <scheduler:TimelineViewSettings.SpecialTimeRegions>
+                <ObservableCollection x:TypeArguments="scheduler:SpecialTimeRegion">
+                    <scheduler:SpecialTimeRegion StartTime="2026-06-10"
+                                                EndTime="2026-06-15"
+                                                Text="Maintenance Window"
+                                                CanEdit="False" />
+                </ObservableCollection>
+            </scheduler:TimelineViewSettings.SpecialTimeRegions>
+        </scheduler:TimelineViewSettings>
+    </scheduler:SfScheduler.TimelineViewSettings>
+</scheduler:SfScheduler>
+```
+
+```csharp
+// In code-behind, show SpecialTimeRegions as date-column-spanning blocks
+// in TimelineMonth view (the time-of-day portion of StartTime/EndTime is ignored).
+Schedule.ViewType = SchedulerViewType.TimelineMonth;
+Schedule.TimelineViewSettings.ShowMonthTimeRegions = true;
+
+Schedule.TimelineViewSettings.SpecialTimeRegions.Add(new SpecialTimeRegion
+{
+    StartTime = new DateTime(2026, 6, 10),
+    EndTime   = new DateTime(2026, 6, 15),
+    Text = "Maintenance Window",
+    CanEdit = false,
+    Background = new SolidColorBrush(Colors.Orange)
+});
+```
+
 ## Key Properties Reference
 
 ### Essential Properties
@@ -464,10 +540,29 @@ var appointment = new ScheduleAppointment
 **TimelineViewSettings:**
 - `TimeInterval` - Time slot interval for timeline
 - `TimeIntervalSize` - Width of time slots in timeline
+- `ShowMonthTimeRegions` - When `true`, renders SpecialTimeRegions as date-column-spanning blocks in `TimelineMonth` view (default: `false`)
+- `SpecialTimeRegions` - Collection of `SpecialTimeRegion` instances applied to Timeline views
+- `SpecialTimeRegionTemplate` / `SpecialTimeRegionTemplateSelector` - Custom UI for special time regions
+
+**DaysViewSettings:**
+- `SpecialTimeRegions` - Collection of `SpecialTimeRegion` instances applied to Day/Week/WorkWeek views
+- `SpecialTimeRegionTemplate` / `SpecialTimeRegionTemplateSelector` - Custom UI for special time regions
 
 **MonthViewSettings:**
 - `NumberOfWeeksInView` - Number of weeks to display
 - `ShowAgendaView` - Show/hide agenda view
+
+**SpecialTimeRegion class:**
+- `StartTime`, `EndTime` - Inclusive start and end of the region
+- `Text`, `Background`, `Foreground` - Visual styling
+- `CanEdit` - When `false`, blocks appointment creation, drag, and resize inside the region
+- `RecurrenceRule`, `RecurrenceExceptionDates` - iCal-style recurrence
+- `CanMergeAdjacentRegions` - Merge same-pattern regions across consecutive days into a single block (Week/WorkWeek views)
+- `ResourceIdCollection` - Limit the region to specific resource IDs
+
+**ICS Import/Export (SfScheduler methods):**
+- `ExportToICalendar(string fileName = null)` - Async; writes `<fileName>.ics` (default `Calendar.ics`) to the user's Downloads folder. Returns `Task<bool>` indicating success.
+- `ImportICalendar()` - Async; opens the platform file picker, parses the chosen `.ics` file (RFC 5545), and adds the resulting appointments to the scheduler. Returns `Task<bool>`.
 
 ## Common Use Cases
 

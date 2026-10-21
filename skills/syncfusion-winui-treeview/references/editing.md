@@ -248,7 +248,7 @@ private void OnItemEndEdit(object sender, TreeViewItemEndEditEventArgs e)
     }
     
     // Check for duplicates
-    if (IsDuplicateName(item.Name, item.Parent))
+    if (IsDuplicateName(item.Name, item.Parent, item))
     {
         e.Cancel = true;
         ShowMessage("A file with this name already exists");
@@ -259,9 +259,9 @@ private void OnItemEndEdit(object sender, TreeViewItemEndEditEventArgs e)
     SaveToDatabase(item);
 }
 
-private bool IsDuplicateName(string name, FileNode parent)
+private bool IsDuplicateName(string name, FileNode parent, FileNode currentItem)
 {
-    return parent.Children.Any(c => c.Name == name && c != item);
+    return parent.Children.Any(c => c.Name == name && c != currentItem);
 }
 ```
 

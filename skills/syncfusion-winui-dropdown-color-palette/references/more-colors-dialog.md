@@ -148,20 +148,13 @@ Recent Colors (newest first):
 
 ### Accessing Recent Colors Programmatically
 
-While you can't directly access the recent colors list via API, you can track custom selections:
+You can get the recently selected color list by using the RecentColors collection property.
 
 ```csharp
-private List<Color> customSelectedColors = new List<Color>();
+SfColorPalette colorPalette = new SfColorPalette();
 
-private void ColorPalette_SelectedBrushChanged(object sender, SelectedBrushChangedEventArgs e)
-{
-    var newColor = (e.NewBrush as SolidColorBrush)?.Color;
-    
-    if (newColor.HasValue)
-    {
-        customSelectedColors.Add(newColor.Value);
-    }
-}
+//Recently selected color list 
+var recentColors = colorPalette.RecentColors;
 ```
 
 ## Practical Examples

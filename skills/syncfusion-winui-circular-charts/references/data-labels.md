@@ -183,8 +183,7 @@ chart.Series.Add(series);
 **Colored background:**
 ```xml
 <chart:CircularDataLabelSettings Background="Orange"
-                               Foreground="White"
-                               Padding="5"/>
+                               Foreground="White"/>
 ```
 
 **Bordered labels:**
@@ -612,7 +611,7 @@ series.DataLabelSettings = new CircularDataLabelSettings()
                                        ConnectorType="Bezier"
                                        Foreground="Black"
                                        FontSize="12"
-                                       FontWeight="Bold"/>
+                                       FontFamily="Bold"/>
     </chart:PieSeries.DataLabelSettings>
 </chart:PieSeries>
 ```
@@ -631,7 +630,7 @@ series.DataLabelSettings = new CircularDataLabelSettings()
                                        ShowConnectorLine="True"
                                        Foreground="White"
                                        FontSize="11"
-                                       FontWeight="SemiBold"/>
+                                       FontFamily="SemiBold"/>
     </chart:PieSeries.DataLabelSettings>
 </chart:PieSeries>
 ```
@@ -648,7 +647,7 @@ series.DataLabelSettings = new CircularDataLabelSettings()
                                        Context="DataLabelItem"
                                        Foreground="White"
                                        FontSize="14"
-                                       FontWeight="Bold"/>
+                                       FontFamily="Bold"/>
     </chart:PieSeries.DataLabelSettings>
 </chart:PieSeries>
 ```

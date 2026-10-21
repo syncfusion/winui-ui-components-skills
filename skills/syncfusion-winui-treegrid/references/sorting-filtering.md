@@ -146,6 +146,59 @@ Enable/disable the ability to clear sort by clicking header third time:
 sfTreeGrid.AllowTriStateSorting = true;  // Default
 ```
 
+### Initial Sort Direction
+
+Control the sort direction when a column is first sorted by clicking its header. By default, columns sort in ascending order. Use `InitialSortDirection` to change this behavior.
+
+**At Grid Level (for all columns):**
+
+```xaml
+<treeGrid:SfTreeGrid AllowSorting="True"
+                    InitialSortDirection="Descending"
+                    ItemsSource="{Binding Employees}" />
+```
+
+```csharp
+sfTreeGrid.InitialSortDirection = ListSortDirection.Descending;
+```
+
+When set to `Descending`, the first click on any column header sorts in descending order instead of ascending.
+
+**At Column Level (for specific column):**
+
+```xaml
+<treeGrid:SfTreeGrid AutoGenerateColumns="False"
+                    AllowSorting="True"
+                    ItemsSource="{Binding Employees}">
+    <treeGrid:SfTreeGrid.Columns>
+        <treeGrid:TreeGridTextColumn MappingName="FirstName" 
+                                     HeaderText="First Name"
+                                     InitialSortDirection="Ascending" />
+        <treeGrid:TreeGridNumericColumn MappingName="Salary" 
+                                        HeaderText="Salary"
+                                        InitialSortDirection="Descending" />
+        <treeGrid:TreeGridTextColumn MappingName="LastName" 
+                                     HeaderText="Last Name" />
+    </treeGrid:SfTreeGrid.Columns>
+</treeGrid:SfTreeGrid>
+```
+
+```csharp
+// Set initial sort direction for specific column
+sfTreeGrid.Columns["ID"].InitialSortDirection = ListSortDirection.Descending;
+sfTreeGrid.Columns["Salary"].InitialSortDirection = ListSortDirection.Descending;
+```
+
+**Priority:**
+- Column-level `InitialSortDirection` takes priority over grid-level setting
+- Only affects the first sort click; subsequent clicks toggle between ascending/descending
+
+**Use Cases:**
+- Salary column: Often first sorted descending (highest to lowest)
+- Date columns: Often first sorted descending (newest to oldest)
+- ID or numeric identifiers: May prefer descending by default
+- Alphabetic columns: Usually ascending (default behavior)
+
 ## Filtering
 
 Enable Excel-style filtering UI.

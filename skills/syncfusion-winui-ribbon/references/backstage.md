@@ -63,13 +63,13 @@ Users open backstage by clicking the backstage menu button (default label: "File
 
 ```csharp
 // Check if backstage is open
-bool isOpen = sfRibbon.Backstage.IsBackstageOpen;
+bool isOpen = sfRibbon.IsBackstageOpen;
 
 // Open backstage programmatically
-sfRibbon.Backstage.IsBackstageOpen = true;
+sfRibbon.IsBackstageOpen = true;
 
 // Close backstage programmatically
-sfRibbon.Backstage.IsBackstageOpen = false;
+sfRibbon.IsBackstageOpen = false;
 ```
 
 ## BackstageView Control
@@ -371,7 +371,7 @@ sfRibbon.BackstageMenuButtonContent = null;
 ```csharp
 private void OnExitBackstageClick(object sender, RoutedEventArgs e)
 {
-    sfRibbon.Backstage.IsBackstageOpen = false;
+    sfRibbon.IsBackstageOpen = false;
 }
 ```
 
@@ -385,10 +385,10 @@ private void OnExitBackstageClick(object sender, RoutedEventArgs e)
 ### Command Navigation
 
 ```xaml
-<ribbon:BackstageViewItemHeader Header="New"
+<ribbon:BackstageViewButtonItem Header="New"
                                Command="{Binding NewFileCommand}">
     <!-- Command closes backstage automatically -->
-</ribbon:BackstageViewItemHeader>
+</ribbon:BackstageViewButtonItem>
 ```
 
 ```csharp
@@ -416,19 +416,19 @@ private void ExecuteNewFile()
 ```xaml
 <ribbon:BackstageView>
     <ribbon:BackstageView.Items>
-        <ribbon:BackstageViewItemHeader Header="New"
+        <ribbon:BackstageViewButtonItem Header="New"
                                        Command="{Binding NewCommand}">
-            <ribbon:BackstageViewItemHeader.Icon>
+            <ribbon:BackstageViewButtonItem.Icon>
                 <SymbolIcon Symbol="NewWindow" />
-            </ribbon:BackstageViewItemHeader.Icon>
-        </ribbon:BackstageViewItemHeader>
+            </ribbon:BackstageViewButtonItem.Icon>
+        </ribbon:BackstageViewButtonItem>
         
-        <ribbon:BackstageViewItemHeader Header="Open"
+        <ribbon:BackstageViewButtonItem Header="Open"
                                        Command="{Binding OpenCommand}">
-            <ribbon:BackstageViewItemHeader.Icon>
+            <ribbon:BackstageViewButtonItem.Icon>
                 <SymbolIcon Symbol="OpenFile" />
-            </ribbon:BackstageViewItemHeader.Icon>
-        </ribbon:BackstageViewItemHeader>
+            </ribbon:BackstageViewButtonItem.Icon>
+        </ribbon:BackstageViewButtonItem>
         
         <ribbon:BackstageViewItemSeparator />
         

@@ -8,6 +8,10 @@
 - [Time Ruler Configuration](#time-ruler-configuration)
 - [All-Day Appointments](#all-day-appointments)
 - [Common Patterns](#common-patterns)
+- [View Navigation](#view-navigation)
+- [Customization](#customization)
+- [Best Practices](#best-practices)
+- [Special Time Regions](#special-time-regions)
 - [Troubleshooting](#troubleshooting)
 
 ## Overview
@@ -318,6 +322,23 @@ Schedule.ItemsSource.Add(allDayAppointment);
 - Does not occupy time slot space
 - Spans the full width of the day column(s)
 
+### Displaying Spanned Appointments in Time Slots
+
+In Day, Week, and WorkWeek views, set `AllowSpannedAppointmentsInTimeSlots` to `true` to render appointments spanning more than 24 hours inside the timeslot cells instead of the all-day panel. By default, this property is `false`, so spanned appointments appear in the all-day panel.
+
+```csharp
+Schedule.ViewType = SchedulerViewType.Week;
+Schedule.DaysViewSettings.AllowSpannedAppointmentsInTimeSlots = true;
+```
+
+```xaml
+<syncfusion:SfScheduler x:Name="Schedule" ViewType="Week">
+    <syncfusion:SfScheduler.DaysViewSettings>
+        <syncfusion:DaysViewSettings AllowSpannedAppointmentsInTimeSlots="True" />
+    </syncfusion:SfScheduler.DaysViewSettings>
+</syncfusion:SfScheduler>
+```
+
 ## Common Patterns
 
 ### Pattern 1: Business Hours View
@@ -478,6 +499,53 @@ Schedule.ViewHeaderSettings.DateFormat = "ddd MM/dd";
 - Use 24-hour format for international audiences
 - Use 12-hour format with AM/PM for US audiences
 - Adjust `TimeRulerSize` if time format is long
+
+## Special Time Regions
+
+Use `SpecialTimeRegion` instances on `DaysViewSettings.SpecialTimeRegions` to highlight non-working
+hours, lunch breaks, and blackout windows in Day, Week, and WorkWeek views. The Month view does
+**not** render special time regions — switch to Day/Week/WorkWeek to see them.
+
+```xml
+<scheduler:SfScheduler x:Name="Schedule" ViewType="Week">
+    <scheduler:SfScheduler.DaysViewSettings>
+        <scheduler:DaysViewSettings>
+            <scheduler:DaysViewSettings.SpecialTimeRegions>
+                <ObservableCollection x:TypeArguments="scheduler:SpecialTimeRegion">
+                    <scheduler:SpecialTimeRegion
+                        StartTime="2026-06-15T12:00:00"
+                        EndTime="2026-06-15T13:00:00"
+                        Text="Lunch"
+                        Background="Orange"
+                        CanEdit="False" />
+                </ObservableCollection>
+            </scheduler:DaysViewSettings.SpecialTimeRegions>
+        </scheduler:DaysViewSettings>
+    </scheduler:SfScheduler.DaysViewSettings>
+</scheduler:SfScheduler>
+```
+
+```csharp
+Schedule.DaysViewSettings.SpecialTimeRegions.Add(new SpecialTimeRegion
+{
+    StartTime = new DateTime(2026, 6, 15, 12, 0, 0),
+    EndTime   = new DateTime(2026, 6, 15, 13, 0, 0),
+    Text      = "Lunch",
+    Background = new SolidColorBrush(Colors.Orange),
+    RecurrenceRule = "FREQ=DAILY;INTERVAL=1",
+    CanEdit = false
+});
+```
+
+**Highlights:**
+- Set `CanEdit = false` to block appointment creation, drag, and resize inside the region.
+- Use `CanMergeAdjacentRegions = true` to merge same-pattern regions across consecutive days in
+  Week/WorkWeek views into a single visual block.
+- Use `ResourceIdCollection` to scope the region to specific resources when resource grouping is enabled.
+- For Timeline views, see [timeline-views.md](timeline-views.md); for TimelineMonth specifically,
+  `ShowMonthTimeRegions` must be set to `true`.
+
+See [special-time-region.md](special-time-region.md) for the full reference, including custom templates.
 
 ## Troubleshooting
 

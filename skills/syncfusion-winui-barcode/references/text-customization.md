@@ -329,7 +329,7 @@ public void CreateCustomBarcode()
         ShowValue = true,
         TextSpacing = 10,
         HorizontalTextAlignment = TextAlignment.Center,
-        VerticalTextAlignment = BarcodeTextAlignment.Bottom
+        VerticalTextAlignment = VerticalAlignment.Bottom
     };
     
     barcode.Symbology = new Code128BBarcode();

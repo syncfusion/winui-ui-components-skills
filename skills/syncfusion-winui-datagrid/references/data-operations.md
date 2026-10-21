@@ -9,6 +9,7 @@ Complete guide to sorting, filtering, and grouping operations in Syncfusion WinU
   - [Programmatic Sorting](#programmatic-sorting)
   - [Custom Sorting](#custom-sorting)
   - [Tri-State Sorting](#tri-state-sorting)
+  - [Initial Sort Direction](#initial-sort-direction)
 - [Filtering](#filtering)
   - [Programmatic Filtering](#programmatic-filtering)
   - [View Filtering](#view-filtering)
@@ -207,6 +208,76 @@ private void SfDataGrid_SortColumnsChanged(object sender, GridSortColumnsChanged
     Debug.WriteLine($"Sorted columns: {sfDataGrid.SortColumnDescriptions.Count}");
 }
 ```
+
+### Initial Sort Direction
+
+By default, when a column is sorted for the first time by clicking its header, the data is arranged in ascending order. You can change this behavior using the `InitialSortDirection` property to specify whether a column should sort in ascending or descending order when sorting is applied for the first time.
+
+**Note:** `GridColumn.InitialSortDirection` takes higher priority than `SfDataGrid.InitialSortDirection` property.
+
+#### Set Initial Sort Direction at Grid Level
+
+Use the `SfDataGrid.InitialSortDirection` property to apply the same initial sort direction to all sortable columns:
+
+**XAML:**
+```xml
+<dataGrid:SfDataGrid x:Name="sfDataGrid"
+                     AllowSorting="True"
+                     InitialSortDirection="Descending"
+                     ItemsSource="{Binding Orders}" />
+```
+
+**Code-Behind:**
+```csharp
+sfDataGrid.InitialSortDirection = ListSortDirection.Descending;
+```
+
+In this example, the first time the user sorts any column, it sorts in descending order.
+
+#### Set Initial Sort Direction at Column Level
+
+Use the `GridColumn.InitialSortDirection` property to define the initial sort direction for a specific column:
+
+**XAML:**
+```xml
+<dataGrid:SfDataGrid x:Name="sfDataGrid"
+                     AllowSorting="True"
+                     AutoGenerateColumns="False"
+                     ItemsSource="{Binding Orders}">
+    <dataGrid:SfDataGrid.Columns>
+        <dataGrid:GridTextColumn MappingName="OrderID" HeaderText="Order ID" InitialSortDirection="Descending" />
+        <dataGrid:GridTextColumn MappingName="CustomerName" HeaderText="Customer Name" InitialSortDirection="Ascending" />
+        <dataGrid:GridTextColumn MappingName="Country" />
+    </dataGrid:SfDataGrid.Columns>
+</dataGrid:SfDataGrid>
+```
+
+**Code-Behind:**
+```csharp
+sfDataGrid.Columns["OrderID"].InitialSortDirection = ListSortDirection.Descending;
+sfDataGrid.Columns["CustomerName"].InitialSortDirection = ListSortDirection.Ascending;
+```
+
+In this example:
+- `OrderID` column starts in descending order when sorted for the first time
+- `CustomerName` column starts in ascending order
+- `Country` column uses the grid-level default
+
+#### Initial Sorting Sequence with Tri-State Sorting
+
+When `AllowTriStateSorting` is enabled, the sorting sequence includes clear sorting after the ascending and descending states. The sorting sequence is determined by the `InitialSortDirection` property:
+
+**When InitialSortDirection is Descending:**
+1. First click: Descending ↓
+2. Second click: Ascending ↑
+3. Third click: Clear sorting (original order)
+
+**When InitialSortDirection is Ascending:**
+1. First click: Ascending ↑
+2. Second click: Descending ↓
+3. Third click: Clear sorting (original order)
+
+**Note:** The `InitialSortDirection` property affects the initial sort direction only when a column is sorted for the first time by clicking its header. It does not automatically sort the column when the control is loaded.
 
 ## Filtering
 

@@ -76,8 +76,7 @@ Create a collection of `SolidColorBrush` objects:
         </BrushCollection>
     </Grid.Resources>
     
-    <chart:SfPyramidChart x:Name="chart"
-                          Palette="Custom"
+    <chart:SfPyramidChart x:Name="chart"                          
                           PaletteBrushes="{StaticResource customBrushes}"
                           ItemsSource="{Binding Data}"
                           XBindingPath="Category"
@@ -100,7 +99,6 @@ customBrushes.Add(new SolidColorBrush(Color.FromArgb(255, 0, 151, 167)));
 customBrushes.Add(new SolidColorBrush(Color.FromArgb(255, 0, 131, 143)));
 
 // Apply custom palette
-chart.Palette = ChartColorPalette.Custom;
 chart.PaletteBrushes = customBrushes;
 
 chart.SetBinding(SfPyramidChart.ItemsSourceProperty, 
@@ -183,8 +181,7 @@ Gradients add depth and visual interest to pyramid segments. Use `LinearGradient
         </BrushCollection>
     </Grid.Resources>
     
-    <chart:SfPyramidChart Palette="Custom"
-                          PaletteBrushes="{StaticResource gradientBrushes}"
+    <chart:SfPyramidChart PaletteBrushes="{StaticResource gradientBrushes}"
                           ItemsSource="{Binding Data}"
                           XBindingPath="Category"
                           YBindingPath="Value">
@@ -217,7 +214,6 @@ gradient3.GradientStops.Add(new GradientStop { Offset = 0, Color = Color.FromArg
 gradientBrushes.Add(gradient3);
 
 // Apply gradient palette
-chart.Palette = ChartColorPalette.Custom;
 chart.PaletteBrushes = gradientBrushes;
 
 chart.SetBinding(SfPyramidChart.ItemsSourceProperty, 
@@ -439,8 +435,7 @@ Here's a full example combining custom colors and gradients:
             </BrushCollection>
         </Grid.Resources>
         
-        <chart:SfPyramidChart Header="Sales by Region"
-                              Palette="Custom"
+        <chart:SfPyramidChart Header="Sales by Region"                              
                               PaletteBrushes="{StaticResource mixedPalette}"
                               ItemsSource="{Binding Data}"
                               XBindingPath="Region"

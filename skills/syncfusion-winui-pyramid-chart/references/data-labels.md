@@ -621,8 +621,7 @@ this.Content = chart;
 ```xml
 <chart:PyramidDataLabelSettings Foreground="#EEEEEE"
                                 Background="#33000000"
-                                FontSize="13"
-                                CornerRadius="3"
+                                FontSize="13"                                
                                 Margin="3"/>
 ```
 

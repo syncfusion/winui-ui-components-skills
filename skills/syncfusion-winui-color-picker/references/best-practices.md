@@ -481,11 +481,9 @@ private SfColorPicker GetColorPicker()
 
 ```csharp
 // ✅ Good - Batch configuration
-colorPicker.BeginInit();
 colorPicker.BrushTypeOptions = BrushTypeOptions.SolidColorBrush;
 colorPicker.ColorChannelOptions = ColorChannelOptions.RGB;
 colorPicker.IsHexInputVisible = true;
-colorPicker.EndInit();
 
 // ❌ Avoid - Multiple individual updates (triggers multiple redraws)
 ```

@@ -257,7 +257,7 @@ Toggle button for on/off states (Bold, Italic, etc.).
 
 ### Toggle Button Events
 
-```csharp
+```xaml
 <ribbon:RibbonToggleButton Content="Bold"
                          AllowedSizeModes="Normal"
                          Checked="OnBoldChecked"
@@ -272,13 +272,13 @@ Toggle button for on/off states (Bold, Italic, etc.).
 private void OnBoldChecked(object sender, RoutedEventArgs e)
 {
     // Apply bold formatting
-    ApplyFormatting(FontWeight.Bold);
+    text.FontWeight = FontWeights.Bold;
 }
 
 private void OnBoldUnchecked(object sender, RoutedEventArgs e)
 {
     // Remove bold formatting
-    ApplyFormatting(FontWeights.Normal);
+    text.FontWeight = FontWeights.Normal;
 }
 ```
 

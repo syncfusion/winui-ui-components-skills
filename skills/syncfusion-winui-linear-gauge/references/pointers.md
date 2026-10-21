@@ -819,7 +819,7 @@ private void OnPointerValueChanged(object sender, ValueChangedEventArgs e)
 
 ### Temperature Indicator with Icon
 ```xml
-<gauge:LinearAxis Minimum="-20" Maximum="50" Orientation="Vertical">
+<gauge:LinearAxis Minimum="-20" Maximum="50" >
     <gauge:LinearAxis.BarPointers>
         <gauge:BarPointer Value="25" Background="OrangeRed" />
     </gauge:LinearAxis.BarPointers>

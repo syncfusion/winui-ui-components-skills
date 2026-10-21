@@ -130,8 +130,8 @@ public class FileNodeTemplateSelector : DataTemplateSelector
 Control the binding context for ItemTemplate:
 
 ```xml
-<!-- Default: Data Model -->
-<treeView:SfTreeView ItemTemplateDataContextType="Default">
+<!-- Item: Data Model -->
+<treeView:SfTreeView ItemTemplateDataContextType="Item">
     <treeView:SfTreeView.ItemTemplate>
         <DataTemplate>
             <TextBlock Text="{Binding Name}" />  <!-- Binds to FileNode.Name -->

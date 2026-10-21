@@ -182,9 +182,9 @@ Control visibility of individual ribbon items across layouts using the `DisplayO
 **Flag Enumeration:**
 - `Normal` - Show only in normal layout
 - `Simplified` - Show only in simplified layout
-- `OverflowMenu` - Show only in overflow menu (simplified mode)
+- `Overflow` - Show only in overflow (simplified mode)
 - `Normal,Simplified` - Show in both layouts (default)
-- `Normal,OverflowMenu` - Normal layout + overflow menu
+- `Normal,Overflow` - Normal layout + overflow
 
 ### Examples
 
@@ -198,7 +198,7 @@ Control visibility of individual ribbon items across layouts using the `DisplayO
     <!-- Visible in normal, moves to overflow in simplified -->
     <ribbon:RibbonButton Content="Format Painter"
                        Icon="FontColor"
-                       DisplayOptions="Normal,OverflowMenu" />
+                       DisplayOptions="Normal,Overflow" />
     
     <!-- Only in normal layout, hidden in simplified -->
     <ribbon:RibbonButton Content="Advanced Paste"
@@ -225,7 +225,7 @@ Control visibility of individual ribbon items across layouts using the `DisplayO
 ```xaml
 <ribbon:RibbonButton Content="Export"
                    Icon="Export"
-                   DisplayOptions="Normal,OverflowMenu" />
+                   DisplayOptions="Normal,Overflow" />
 ```
 
 **Low-Priority Commands** (normal only):
@@ -237,7 +237,7 @@ Control visibility of individual ribbon items across layouts using the `DisplayO
 
 ## Overflow Menu
 
-In simplified mode, items with `DisplayOptions="OverflowMenu"` appear in a dropdown menu.
+In simplified mode, items with `DisplayOptions="Overflow"` appear in a dropdown menu.
 
 ### Overflow Menu Behavior
 
@@ -251,15 +251,15 @@ In simplified mode, items with `DisplayOptions="OverflowMenu"` appear in a dropd
     <!-- In overflow menu when simplified -->
     <ribbon:RibbonButton Content="Strikethrough"
                        Icon="Strikethrough"
-                       DisplayOptions="Normal,OverflowMenu" />
+                       DisplayOptions="Normal,Overflow" />
     
     <ribbon:RibbonButton Content="Subscript"
                        Icon="Subscript"
-                       DisplayOptions="Normal,OverflowMenu" />
+                       DisplayOptions="Normal,Overflow" />
     
     <ribbon:RibbonButton Content="Superscript"
                        Icon="Superscript"
-                       DisplayOptions="Normal,OverflowMenu" />
+                       DisplayOptions="Normal,Overflow" />
 </ribbon:RibbonGroup>
 ```
 
@@ -273,7 +273,7 @@ In simplified mode, items with `DisplayOptions="OverflowMenu"` appear in a dropd
 ```xaml
 <ribbon:RibbonComboBox Header="Font Family"
                      Width="200"
-                     DisplayOptions="Normal,Simplified,OverflowMenu">
+                     DisplayOptions="Normal,Simplified,Overflow">
     <ribbon:RibbonComboBoxItem Content="Calibri" />
     <ribbon:RibbonComboBoxItem Content="Arial" />
     <ribbon:RibbonComboBoxItem Content="Segoe UI" />
@@ -288,7 +288,7 @@ In simplified mode, items with `DisplayOptions="OverflowMenu"` appear in a dropd
 
 **Do:**
 1. **Most-used commands** - Always visible (`Normal,Simplified`)
-2. **Frequently-used commands** - Overflow in simplified (`Normal,OverflowMenu`)
+2. **Frequently-used commands** - Overflow in simplified (`Normal,Overflow`)
 3. **Rarely-used commands** - Normal only (`Normal`)
 
 **Example Priority Scheme:**
@@ -304,7 +304,7 @@ In simplified mode, items with `DisplayOptions="OverflowMenu"` appear in a dropd
     <!-- Important: Overflow when simplified -->
     <ribbon:RibbonButton Content="Save As"
                        Icon="SaveLocal"
-                       DisplayOptions="Normal,OverflowMenu"
+                       DisplayOptions="Normal,Overflow"
                        AllowedSizeModes="Normal" />
     
     <!-- Less important: Normal only -->
@@ -444,7 +444,7 @@ public MainPage()
 
 **Solution:**
 ```xaml
-<!-- Ensure DisplayOptions includes Simplified or OverflowMenu -->
+<!-- Ensure DisplayOptions includes Simplified or Overflow -->
 <ribbon:RibbonButton Content="Important"
                    Icon="Save"
                    DisplayOptions="Normal,Simplified" />
@@ -457,9 +457,9 @@ public MainPage()
 
 **Solution:**
 ```xaml
-<!-- Ensure items have DisplayOptions="OverflowMenu" -->
+<!-- Ensure items have DisplayOptions="Overflow" -->
 <ribbon:RibbonButton Content="Command"
-                   DisplayOptions="Normal,OverflowMenu" />
+                   DisplayOptions="Normal,Overflow" />
 <!-- This will appear in overflow when simplified -->
 ```
 
@@ -471,7 +471,7 @@ public MainPage()
 ```xaml
 <!-- Ensure all three display options are included -->
 <ribbon:RibbonComboBox Header="Font"
-                     DisplayOptions="Normal,Simplified,OverflowMenu" />
+                     DisplayOptions="Normal,Simplified,Overflow" />
 ```
 
 ## Related Topics

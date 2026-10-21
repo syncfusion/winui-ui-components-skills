@@ -125,7 +125,7 @@ public MainViewModel()
 
 ## KeyTip (Keyboard Navigation)
 
-KeyTip provides keyboard shortcuts to access ribbon commands without using the mouse, similar to Alt+key navigation in Microsoft Office.
+The ribbon KeyTip service can be activated through the keyboard by pressing the Alt or F10 keys, without using the mouse and the KeyTip for the ribbon elements will be displayed.
 
 ### Enabling KeyTip
 
@@ -137,12 +137,12 @@ KeyTip provides keyboard shortcuts to access ribbon commands without using the m
 <!-- Typical KeyTip usage (if supported) -->
 <ribbon:RibbonButton Content="Save"
                    Icon="Save"
-                   KeyTip="S"
+                   ribbon:KeyTipService.AccessText="S"
                    Click="OnSaveClick" />
 
 <ribbon:RibbonButton Content="Undo"
                    Icon="Undo"
-                   KeyTip="U"
+                   ribbon:KeyTipService.AccessText="U"
                    Click="OnUndoClick" />
 ```
 
@@ -191,20 +191,24 @@ ScreenTip provides rich tooltips with images, titles, descriptions, and help lin
 <ribbon:RibbonButton Content="Paste"
                    Icon="Paste"
                    Click="OnPasteClick">
-    <ToolTipService.ToolTip>
-        <ToolTip>
-            <StackPanel MaxWidth="300">
-                <TextBlock Text="Paste (Ctrl+V)"
-                         FontWeight="SemiBold"
-                         Margin="0,0,0,5" />
-                <TextBlock Text="Insert content from the clipboard into your document."
-                         TextWrapping="Wrap"
-                         Margin="0,0,0,5" />
-                <HyperlinkButton Content="Learn more about paste options"
-                               NavigateUri="https://help.example.com/paste" />
-            </StackPanel>
-        </ToolTip>
-    </ToolTipService.ToolTip>
+                   <ribbon:RibbonButton.ScreenTip>
+                      <ribbon:ScreenTip Title="Cut" Content="Cut the selection and put it on the clipboard." >
+                          <ribbon:ScreenTip.ContentTemplate>
+                              <DataTemplate>
+                                  <StackPanel MaxWidth="300">
+                                      <TextBlock Text="Paste (Ctrl+V)"
+                                                 FontWeight="SemiBold"
+                                                 Margin="0,0,0,5" />
+                                      <TextBlock Text="Insert content from the clipboard into your document."
+                                                 TextWrapping="Wrap"
+                                                 Margin="0,0,0,5" />
+                                      <HyperlinkButton Content="Learn more about paste options"
+                                                 NavigateUri="https://help.example.com/paste" />
+                                  </StackPanel>
+                              </DataTemplate>
+                          </ribbon:ScreenTip.ContentTemplate>
+                      </ribbon:ScreenTip>
+                   </ribbon:RibbonButton.ScreenTip>
 </ribbon:RibbonButton>
 ```
 

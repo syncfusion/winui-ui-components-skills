@@ -285,46 +285,6 @@ Customize token appearance in multiple selection token mode.
 </editors:SfComboBox.TokenItemTemplate>
 ```
 
-## Dropdown Header and Footer
-
-### Header Template
-
-```xaml
-<editors:SfComboBox ItemsSource="{Binding Items}"
-                    DisplayMemberPath="Name"
-                    TextMemberPath="Name">
-    <editors:SfComboBox.HeaderTemplate>
-        <DataTemplate>
-            <Border Background="LightGray" Padding="12,8">
-                <TextBlock Text="Choose an Option"
-                          FontWeight="Bold"
-                          FontSize="14" />
-            </Border>
-        </DataTemplate>
-    </editors:SfComboBox.HeaderTemplate>
-</editors:SfComboBox>
-```
-
-### Footer Template
-
-```xaml
-<editors:SfComboBox ItemsSource="{Binding Items}"
-                    DisplayMemberPath="Name"
-                    TextMemberPath="Name">
-    <editors:SfComboBox.FooterTemplate>
-        <DataTemplate>
-            <Border Background="WhiteSmoke"
-                   BorderBrush="LightGray"
-                   BorderThickness="0,1,0,0"
-                   Padding="12,8">
-                <HyperlinkButton Content="Add New Item..."
-                                Click="OnAddNewItemClick" />
-            </Border>
-        </DataTemplate>
-    </editors:SfComboBox.FooterTemplate>
-</editors:SfComboBox>
-```
-
 ## Text Highlighting
 
 Highlight matching text in dropdown items during filtering/searching.

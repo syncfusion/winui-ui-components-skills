@@ -431,3 +431,30 @@ private async Task ProcessAIResponse(string userPrompt)
 - **Response Toolbar:** Add actions to responses in [response-toolbar.md](response-toolbar.md)
 - **Input Toolbar:** Customize input area in [input-toolbar.md](input-toolbar.md)
 - **Events:** Handle user input in [theming-and-events.md](theming-and-events.md)
+- **Conversation History:** Manage multiple archived chats in [conversation-history.md](conversation-history.md)
+- **Customization:** Set input placeholder and empty state in [customization.md](customization.md)
+
+## Welcome the User Before the First Message
+
+Before any messages are exchanged, the chat area is empty. Use `InputPlaceholderText` to hint at the expected input and `EmptyView` / `EmptyViewTemplate` to render a welcome screen, image, or call-to-action.
+
+```xaml
+<syncfusion:SfAIAssistView
+    CurrentUser="{Binding CurrentUser}"
+    Messages="{Binding Chats}"
+    InputPlaceholderText="Type your message here...">
+    <syncfusion:SfAIAssistView.EmptyViewTemplate>
+        <DataTemplate>
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock Text="Hi, How can I help you?"
+                           FontSize="20"
+                           FontWeight="Bold" />
+                <TextBlock Text="Ask anything to get started."
+                           FontSize="16" />
+            </StackPanel>
+        </DataTemplate>
+    </syncfusion:SfAIAssistView.EmptyViewTemplate>
+</syncfusion:SfAIAssistView>
+```
+
+See [customization.md](customization.md) for the full customization guide.

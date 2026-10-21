@@ -387,8 +387,7 @@ public class FileNode : INotifyPropertyChanged
 ```
 
 ```xml
-<treeView:SfTreeView LoadOnDemand="True"
-                      LoadOnDemandCommand="{Binding LoadChildrenCommand}"
+<treeView:SfTreeView  LoadOnDemandCommand="{Binding LoadChildrenCommand}"
                       ItemsSource="{Binding RootFolders}">
 </treeView:SfTreeView>
 ```
@@ -641,7 +640,6 @@ public void Undo()
 - Validate drop position in ItemDropping event
 
 **Load on demand not triggering:**
-- Set `LoadOnDemand="True"`
 - Ensure `HasChildren=true` on parent nodes
 - Bind `LoadOnDemandCommand`
 

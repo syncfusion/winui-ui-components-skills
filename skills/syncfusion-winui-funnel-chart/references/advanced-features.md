@@ -427,7 +427,7 @@ public void InitializeTimer()
 // Only update when visible
 public void UpdateChart()
 {
-    if (this.IsVisible)
+    if (chart.Visibility == Visibility.Visible)
     {
         chart.ItemsSource = GetLatestData();
     }
