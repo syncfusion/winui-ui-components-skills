@@ -41,9 +41,67 @@ pane.DragCompleted += (s, e) => Debug.WriteLine($"Dropped: {pane.Header}");
 pane.PreviewDockChanged += (s, e) => Debug.WriteLine($"Will dock to: {e.PreviewDockDirection}");
 ```
 
-**Restrict drop targets:** `pane.AllowedDropDirection = DockDirection.Left | DockDirection.Right;`
+**Restrict drop targets:** `pane.DockAbility = DockAbility.Left | DockAbility.Right;`
 
 **Show dock indicators:** `<docking:SfDockingManager ShowDockIndicators="True"/>`
+
+## Restricting Drop Targets with DockAbility
+
+Set `DockPane.DockAbility` to control which drag-and-drop hints accept a drop on a pane. `DockAbility` is a `[Flags]` enum and defaults to `DockAbility.All`.
+
+| Flag | Value | Allows |
+|------|-------|--------|
+| `None` | 0 | No drops on this pane during drag-and-drop. |
+| `Left` | 1 | Docking to the left of this pane. |
+| `Top` | 2 | Docking above this pane. |
+| `Right` | 4 | Docking to the right of this pane. |
+| `Bottom` | 8 | Docking below this pane. |
+| `Document` | 16 | Dropping at the center of a document area or document tab group. |
+| `Tabbed` | 32 | Dropping at the center of a docked pane group or floating window to form tabs. |
+| `All` | 63 | All directions, document drops, and tabbed drops (default). |
+
+### How target resolution works
+
+The **hovered target pane's** `DockAbility` controls which drop hints are enabled during a drag:
+
+- When hovering a single pane, that pane's `DockAbility` applies.
+- When hovering a docked tab group, a document group, or the document area, the selected pane's `DockAbility` applies (excluding the pane being dragged).
+- Disallowed hint buttons stay visible in the overlay, appear dimmed, and ignore pointer hits. Dropping over them does nothing.
+- Center-drop rules differ by target:
+  - Over `DocumentArea` or a document tab group, center drop requires `DockAbility.Document`.
+  - Over a docked pane or floating window, center drop requires `DockAbility.Tabbed`.
+- Global window-edge hints (the outer screen-edge indicators) are not filtered by a target pane's `DockAbility`.
+- Programmatic calls (`SetPaneState`, `AddPane`, `SplitDocumentPane`, `MergeDocumentPane`) ignore `DockAbility` and always succeed.
+
+### XAML and C# example
+
+```xaml
+<docking:SfDockingManager x:Name="dockingManager">
+  <!-- Accepts drops only on its left edge -->
+  <docking:DockPane Header="Left Only" DockDirection="Left" DockAbility="Left" Width="200">
+    <TextBlock Text="Only left-edge drops are enabled when hovering here." Margin="12"/>
+  </docking:DockPane>
+
+  <!-- Accepts horizontal splits only -->
+  <docking:DockPane Header="Horizontal Only" DockDirection="Right" DockAbility="Left, Right" Width="200">
+    <TextBlock Text="Left and right drops are enabled; top, bottom, and tabbing are dimmed." Margin="12"/>
+  </docking:DockPane>
+
+  <!-- Document pane that allows document drops and bottom splits -->
+  <docking:DockPane Header="Editor.cs" DockState="Document" DockAbility="Document, Bottom">
+    <TextBox AcceptsReturn="True"/>
+  </docking:DockPane>
+
+  <!-- Accepts no drag-and-drop targets at all -->
+  <docking:DockPane Header="Locked Target" DockDirection="Bottom" DockAbility="None" Height="160">
+    <TextBlock Text="All target hints over this pane are dimmed." Margin="12"/>
+  </docking:DockPane>
+</docking:SfDockingManager>
+```
+
+```csharp
+pane.DockAbility = DockAbility.Left | DockAbility.Right | DockAbility.Tabbed;
+```
 
 ## Resizable Layouts
 

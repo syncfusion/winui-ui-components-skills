@@ -69,6 +69,12 @@ pane.DockStateChanged += (s, e) => Debug.WriteLine($"State: {e.OldValue} → {e.
 pane.AutoHideVisibilityChanged += (s, e) => Debug.WriteLine(e.NewValue ? "Expanded" : "Collapsed");
 ```
 
+### Drag Restrictions vs. Programmatic Transitions
+
+`DockPane.DockAbility` restricts only interactive drag-and-drop targets (when a user drops a pane onto another pane or document group). Programmatic transitions—including `SetPaneState`, `FloatPane`, `AutoHidePane`, `RestorePane`, `AddPane`, `SplitDocumentPane`, and `MergeDocumentPane`—are not restricted by `DockAbility`. See [layout-management.md](layout-management.md#restricting-drop-targets-with-dockability).
+
+Use `AllowFloat`, `AllowAutoHide`, or `PaneClosing` cancellation when you need to constrain programmatic or menu-driven state changes.
+
 ## Reading & Querying State
 
 **Get current state:**

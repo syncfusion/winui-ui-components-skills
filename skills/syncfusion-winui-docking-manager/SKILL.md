@@ -1,6 +1,6 @@
 ---
 name: syncfusion-winui-docking-manager
-description: To get a outline about the control features
+description: Implements Syncfusion WinUI SfDockingManager for Visual Studio-style layouts in WinUI 3 apps. Use for DockPane panels, dock states (docked, floating, auto-hide, document), DockAbility drop restrictions, tab and split document groups, MVVM ItemsSource binding, and SaveLayout/LoadLayout persistence.
 metadata:
   author: "Syncfusion Inc"
   version: "34.1.29"
@@ -17,7 +17,8 @@ This skill covers all major features and patterns for implementing the DockingMa
 - Initialize and configure the DockingManager
 - Manage docking states (docked, floating, auto-hide, document)
 - Arrange panes through XAML, code, and drag-and-drop interactions
-- Group related panes into tab groups
+- Restrict drag-and-drop drop targets with `DockPane.DockAbility`
+- Group related panes into tab groups and split document tab groups (`DocumentGroups`, `SplitDocumentPane`, `MergeDocumentPane`)
 - Implement auto-hide panes for workspace efficiency
 - Integrate with MVVM applications
 - Persist and restore layouts
@@ -40,6 +41,7 @@ This skill covers all major features and patterns for implementing the DockingMa
 - Understanding dock states (Docked, Floating, AutoHide, Document)
 - Configure docking direction (Left, Right, Top, Bottom, Fill)
 - Transition between states programmatically
+- How `DockAbility` interacts with interactive vs. programmatic transitions
 - Handle state change events
 - Best practices for state management
 
@@ -48,6 +50,7 @@ This skill covers all major features and patterns for implementing the DockingMa
 - Place panes declaratively in XAML
 - Arrange panes programmatically at runtime
 - Drag-and-drop interactions and dock indicators
+- Restrict drop targets with `DockPane.DockAbility`
 - Visual feedback during docking operations
 - Resize dock regions with splitters
 - Calculate optimal layouts
@@ -56,6 +59,9 @@ This skill covers all major features and patterns for implementing the DockingMa
 📄 **Read:** [references/tab-groups.md](references/tab-groups.md)
 - Group panes into tab groups
 - Document tab containers
+- Declare split document tab groups with `DocumentGroups`, `DocumentTabGroup`, and `DocumentSplitContainer`
+- Split and merge document tabs at runtime with `SplitDocumentPane` and `MergeDocumentPane`
+- 9-hint document group drag overlay and tab context menu commands
 - Switch between tabs programmatically
 - Tab header customization
 - Close and add tabs dynamically
@@ -83,6 +89,7 @@ This skill covers all major features and patterns for implementing the DockingMa
 📄 **Read:** [references/advanced-patterns.md](references/advanced-patterns.md)
 - MVVM integration with ItemsSource binding
 - Persist layout state to storage
+- Save and restore XML layouts (including `<document-groups>`) with `SaveLayout` and `LoadLayout`
 - Load and restore saved layouts
 - Customize pane appearance and styles
 - Event handling patterns
@@ -148,6 +155,10 @@ Here's a minimal example to get started with DockingManager:
 
 **Add Tab Group:** Multiple panes with matching DockDirection automatically group into tabs.
 
+**Restrict Drop Targets:** Set `DockAbility` on a target `DockPane` (for example `DockAbility="Left, Right"` or `DockAbility="Document"`) to limit which drag-and-drop hints accept drops.
+
+**Split Document Tab Groups:** Declare initial groups with `SfDockingManager.DocumentGroups` (`DocumentTabGroup`, `DocumentSplitContainer`), or call `SplitDocumentPane` and `MergeDocumentPane` in code.
+
 ## Key Properties
 
 | Property | Type | Purpose |
@@ -155,10 +166,20 @@ Here's a minimal example to get started with DockingManager:
 | `Header` | string | Display name for the pane |
 | `DockDirection` | DockDirection | Where the pane docks (Left, Right, Top, Bottom, Fill) |
 | `DockState` | DockState | Current state (Docked, Floating, AutoHide, Document) |
+| `DockAbility` | DockAbility | Flags (`None`, `Left`, `Top`, `Right`, `Bottom`, `Document`, `Tabbed`, `All`) restricting drop targets during drag-and-drop |
+| `DocumentGroups` | DocumentTabGroupCollection | Declarative root tree of `DocumentTabGroup` and `DocumentSplitContainer` elements on `SfDockingManager` |
 | `Width` | double | Width when docked horizontally |
 | `Height` | double | Height when docked vertically |
 | `Content` | UIElement | Child content of the pane |
 | `IsAutoHideVisible` | bool | Visibility of auto-hidden pane |
+
+## Key Methods (Document Groups & Layout)
+
+| Method | Purpose |
+|--------|---------|
+| `SplitDocumentPane(pane, relativeTo, side)` | Place `pane` into a new document tab group on `side` (`Left`, `Right`, `Top`, `Bottom`) of `relativeTo` |
+| `MergeDocumentPane(newPane, targetPane)` | Move `newPane` as a tab into the document tab group containing `targetPane` |
+| `SaveLayout(stream)` / `LoadLayout(stream)` | Save and restore layout XML including `<document-groups>` |
 
 ## Common Use Cases
 
