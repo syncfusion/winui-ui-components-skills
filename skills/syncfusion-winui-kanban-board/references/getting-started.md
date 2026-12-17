@@ -563,3 +563,6 @@ public class Issue
 - **Columns Management:** [columns.md](columns.md) - Advanced column features
 - **Swim Lanes:** [swimlanes.md](swimlanes.md) - Group cards by categories
 - **Workflows:** [workflows.md](workflows.md) - Define card transition rules
+- **Searching:** [searching.md](searching.md) - Find cards by text
+- **Filtering:** [filtering.md](filtering.md) - Show cards that meet field conditions
+- **Virtualization:** [virtualization.md](virtualization.md) - Improve performance with many cards

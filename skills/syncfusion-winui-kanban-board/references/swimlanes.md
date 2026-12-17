@@ -366,3 +366,5 @@ kanban.SwimlaneKey = "Project";
 - **No Swim Lanes:** Omit SwimlaneKey property for flat board
 - **Null Values:** Cards with null grouping property appear in separate "ungrouped" swim lane
 - **Dynamic Grouping:** Changing SwimlaneKey at runtime updates swim lanes immediately
+- **Virtualization:** `EnableVirtualization` has no effect when swim lanes are configured. See [virtualization.md](virtualization.md).
+- **Search and Filters:** They apply across all swim lanes, and matching cards stay in their swim lane. See [searching.md](searching.md) and [filtering.md](filtering.md).

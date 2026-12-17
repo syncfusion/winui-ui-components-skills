@@ -1,6 +1,6 @@
 ---
 name: syncfusion-winui-kanban-board
-description: Implements Syncfusion WinUI Kanban (SfKanban) control for workflow visualization and task management. Use this when building Kanban boards, agile project tracking, or workflow management systems in WinUI applications. This skill covers cards, columns, swim lanes, WIP limits, drag-and-drop, workflows, sorting, events, and customization.
+description: Implements Syncfusion WinUI Kanban (SfKanban) control for workflow visualization and task management. Use this when building Kanban boards, agile project tracking, or workflow management systems in WinUI applications. This skill covers cards, columns, swim lanes, WIP limits, drag-and-drop, workflows, sorting, searching, filtering, layout virtualization, events, and customization.
 metadata:
   author: "Syncfusion Inc"
   version: "34.1.29"
@@ -36,6 +36,9 @@ The Syncfusion WinUI Kanban (SfKanban) provides an efficient way to visualize wo
 - **Column Reordering**: Drag-and-drop reordering of columns
 - **Workflows**: Define allowed card transitions between specific states
 - **Sorting**: Organize cards within columns by priority, date, or custom fields
+- **Searching**: Hide cards that do not contain the search text (SearchText, SearchFields, ClearSearch)
+- **Filtering**: Show only cards that meet field conditions (Filters, KanbanFilterCriteria, KanbanFilterMatch, ClearFilters)
+- **Virtualization**: Layout virtualization for columns with many cards (EnableVirtualization)
 - **Events**: Rich event model for card interactions (tap, drag, drop)
 - **Customization**: Extensive template support for cards, headers, and swim lanes
 - **Theming**: Built-in light and dark themes with system integration
@@ -121,6 +124,38 @@ Use when user needs:
 - Dynamically updating sort order after drag-and-drop
 - Refreshing column display after sorting changes
 - Understanding sorting with custom data models
+
+### Searching
+
+📄 **Read:** [references/searching.md](references/searching.md)
+
+Use when user needs:
+- A search box that hides non-matching cards
+- Setting SearchText in code or binding it to a view model
+- Choosing which fields are searched (SearchFields)
+- Clearing the search (ClearSearch)
+- Combining search with filters
+
+### Filtering
+
+📄 **Read:** [references/filtering.md](references/filtering.md)
+
+Use when user needs:
+- Showing cards by assignee, tag, or another field
+- Building conditions with KanbanFilterCriteria (Field, Value, Match)
+- Choosing between KanbanFilterMatch.Equals and Contains
+- Combining several filters (same field = OR, different fields = AND)
+- Clearing filters (ClearFilters) or reacting to filter changes
+
+### Virtualization
+
+📄 **Read:** [references/virtualization.md](references/virtualization.md)
+
+Use when user needs:
+- Better scrolling and drag-and-drop on boards with many cards
+- Enabling EnableVirtualization
+- Knowing which scenarios are unsupported (swimlanes, data virtualization)
+- Performance guidelines for large boards
 
 ### Events and Interactions
 
@@ -314,6 +349,49 @@ public class TaskDetails
 
 **Important:** Must define CardTemplate when using custom model
 
+### Pattern 7: Search Cards
+
+**When:** User wants a search box
+
+```csharp
+private void OnSearchTextChanged(object sender, TextChangedEventArgs e)
+{
+    kanban.SearchText = searchBox.Text;
+}
+
+// Also search assignee and tags
+kanban.SearchFields = new List<string> { "Title", "Description", "Assignee", "Tags" };
+
+// Show all cards again
+kanban.ClearSearch();
+```
+
+**Result:** Non-matching cards are hidden. Matching is case-insensitive and partial.
+
+### Pattern 8: Filter Cards
+
+**When:** User wants cards that meet field conditions
+
+```csharp
+kanban.Filters.Add(new KanbanFilterCriteria { Field = "Assignee", Value = "Nancy" });
+kanban.Filters.Add(new KanbanFilterCriteria { Field = "Tags", Value = "Bug", Match = KanbanFilterMatch.Contains });
+
+kanban.ClearFilters();
+```
+
+**Result:** Cards assigned to Nancy that have a tag containing "Bug". Same field = OR, different fields = AND.
+
+### Pattern 9: Virtualization for Large Boards
+
+**When:** Columns hold hundreds of cards
+
+```xml
+<kanban:SfKanban EnableVirtualization="True"
+                 ItemsSource="{Binding Cards}" />
+```
+
+**Result:** Only cards near the viewport are measured and arranged. Not applied when swimlanes are configured.
+
 ## Key Properties
 
 ### SfKanban Properties
@@ -334,6 +412,14 @@ public class TaskDetails
 | `SortingMappingPath` | string | Property for sorting cards | Ordering cards by priority/date |
 | `SortingOrder` | enum | Ascending or Descending | Sort direction |
 | `Workflows` | Collection | Allowed card transitions | Workflow validation |
+| `SearchText` | string | Text to search in cards (default: empty) | Search box |
+| `SearchFields` | Collection of field names | Fields that take part in search (default: Title, Description) | Searching Assignee, Tags, etc. |
+| `ClearSearch()` | method | Clears SearchText, shows all cards | Reset search |
+| `Filters` | ObservableCollection&lt;KanbanFilterCriteria&gt; (read-only) | Active filter conditions | Add conditions; do not assign |
+| `KanbanFilterCriteria` | class | Condition with `Field`, `Value`, `Match` | Defining a filter |
+| `KanbanFilterMatch` | enum | `Equals` (case-sensitive), `Contains` (case-insensitive) | Choosing comparison mode |
+| `ClearFilters()` | method | Removes all filters | Reset filters |
+| `EnableVirtualization` | bool | Layout virtualization (default: false) | Boards with many cards |
 | `IndicatorColorPalette` | Collection | Color mapping for indicators | Priority/status colors |
 | `IsToolTipEnabled` | bool | Enable card tooltips | Additional card info on hover |
 
@@ -492,6 +578,41 @@ kanban.CardTapped += (s, e) => {
 3. Check property type is sortable (string, int, DateTime, etc.)
 4. Ensure SortingOrder is specified (Ascending/Descending)
 
+### Issue: Search Shows No Cards
+
+**Symptoms:** All cards disappear after setting SearchText
+
+**Solutions:**
+1. Check SearchFields is not empty (an empty collection matches nothing)
+2. Verify field names match model property names
+3. Add Assignee or Tags to SearchFields if searching them
+
+### Issue: Filter Shows No Cards or Wrong Cards
+
+**Symptoms:** Filters hide everything or too much
+
+**Solutions:**
+1. KanbanFilterMatch.Equals is case-sensitive; use Contains for case-insensitive matching
+2. Conditions on different fields combine with AND; use one field for OR
+3. Check Field matches a model property; unknown fields never match
+4. A condition with empty Field or null Value never matches
+
+### Issue: Cards Still Hidden After Clearing
+
+**Symptoms:** ClearFilters() or ClearSearch() did not restore all cards
+
+**Solutions:**
+1. Search and filters are independent; call both ClearFilters() and ClearSearch()
+
+### Issue: Virtualization Has No Effect
+
+**Symptoms:** No performance gain after EnableVirtualization=true
+
+**Solutions:**
+1. Swimlanes disable virtualization; remove SwimlaneKey to use it
+2. Memory use stays the same, since this is layout virtualization only
+3. Gains are small on boards with few cards or simple templates
+
 ## Best Practices
 
 1. **Use KanbanModel for Quick Start**: Built-in model with default card UI saves development time
@@ -530,6 +651,21 @@ kanban.CardTapped += (s, e) => {
 - Default swim lane key is "Assignee" for KanbanModel
 - Custom models must set SwimlaneKey explicitly
 - Null or empty values create single "ungrouped" swim lane
+- Layout virtualization is not applied when swim lanes are configured
+
+**Searching and Filtering:**
+- Neither modifies ItemsSource; they only change which cards are displayed
+- Search and filters combine: a card must satisfy both
+- Filters is read-only: add to it, never assign a new collection
+- Same-field conditions use OR; different-field conditions use AND
+- No custom predicates are supported
+- A card dropped into another column stays visible while a search or filter is active
+- There are no search, filter, or virtualization events; use CollectionChanged on Filters
+
+**Virtualization:**
+- Layout only; data virtualization is not supported and all items stay in memory
+- Works with drag and drop, selection, search, filter, sorting, and custom templates
+- Scroll thumb size may shift slightly when card heights vary
 
 ---
 
