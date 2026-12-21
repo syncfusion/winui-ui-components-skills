@@ -3,7 +3,7 @@ name: syncfusion-winui-docking-manager
 description: Implements Syncfusion WinUI SfDockingManager for Visual Studio-style layouts in WinUI 3 apps. Use for DockPane panels, dock states (docked, floating, auto-hide, document), DockAbility drop restrictions, tab and split document groups, MVVM ItemsSource binding, and SaveLayout/LoadLayout persistence.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # Syncfusion WinUI DockingManager Control
